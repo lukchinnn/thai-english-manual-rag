@@ -8,5 +8,8 @@ def chat(message, history):
     return f"{r['answer']}\n\n**แหล่งที่มา**\n{refs}\n\n_ค้น {t['retrieve_s']}s · ตอบ {t['generate_s']}s_"
 
 gr.ChatInterface(chat, title="ถามคู่มือเครื่องจักร",
-                 examples=["กล้อง D435 ใช้งานได้ที่อุณหภูมิเท่าไร", "What is the depth range of the D435 camera?"]
+                 examples=["กล้อง D435 ใช้งานได้ที่อุณหภูมิเท่าไร",
+                           "What is the depth range of the D435 camera?",
+                           "How do I start the robot for a task?",
+                           "จะ calibrate ข้อต่อแขนกลหลังซ่อมบำรุงยังไง"]
                  ).launch()
