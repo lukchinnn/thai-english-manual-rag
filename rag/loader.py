@@ -1,5 +1,17 @@
+import json
+from functools import lru_cache
 from pathlib import Path
 from pypdf import PdfReader
+
+@lru_cache
+def _titles(folder: str = "data") -> dict:
+    path = Path(folder) / "titles.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+def doc_title(source: str) -> str:
+    """คำอธิบายเอกสารจาก data/titles.json ถ้าไม่มีให้ใช้ชื่อไฟล์แทน
+    reranker ใช้ข้อความนี้ให้รู้ว่า chunk มาจากเอกสารอะไร (เช่น คู่มือหุ่นยนต์ หรือ datasheet กล้อง)"""
+    return _titles().get(source) or Path(source).stem.replace("-", " ").replace("_", " ")
 
 def split_text(text: str, size: int = 800, overlap: int = 150) -> list[str]:
     text = " ".join(text.split())          # ยุบช่องว่าง/ขึ้นบรรทัดซ้ำ
