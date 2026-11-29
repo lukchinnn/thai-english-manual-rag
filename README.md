@@ -16,7 +16,11 @@ The current index covers two documents (431 chunks):
 ```
 PDF ──► chunk (800 chars, 150 overlap) ──► bge-m3 embeddings ──► Chroma / MongoDB Atlas
                                                                         │
-question ──► bge-m3 embedding ──► top-k cosine search ──────────────────┘
+question ──► bge-m3 embedding ──► top-20 cosine search ─────────────────┘
+                                         │
+                                         ▼
+                     reranker (bge-reranker-v2-m3) reads question + chunk
+                     together and keeps the best 5
                                          │
                                          ▼
                      LLM (Ollama qwen2.5 / Gemini) answers from the context only
@@ -27,6 +31,7 @@ question ──► bge-m3 embedding ──► top-k cosine search ────�
 |---|---|---|
 | PDF loading and chunking | `rag/loader.py` | — |
 | Embeddings | `rag/embedder.py` | `EMBED_MODEL` |
+| Reranker | `rag/reranker.py` | `USE_RERANK`, `RERANK_MODEL`, `RERANK_CANDIDATES`, `RERANK_MAX_LENGTH`, `RERANK_WITH_TITLE` |
 | Vector store | `rag/stores.py`, `rag/mongo_store.py` | `VECTOR_BACKEND=chroma \| mongo` |
 | LLM | `rag/llm.py` | `LLM_BACKEND=ollama \| gemini` |
 | Pipeline (`ingest`, `retrieve`, `ask`) | `rag/pipeline.py` | — |
@@ -49,13 +54,14 @@ VECTOR_BACKEND=chroma        # chroma | mongo
 LLM_BACKEND=ollama           # ollama | gemini
 EMBED_MODEL=BAAI/bge-m3
 OLLAMA_MODEL=qwen2.5:3b
+USE_RERANK=1                 # 0 = embedding search only (faster, less accurate)
 # MONGODB_URI=mongodb+srv://...   # only for VECTOR_BACKEND=mongo
 # GEMINI_API_KEY=...              # only for LLM_BACKEND=gemini
 ```
 
 Put your PDF manuals in `data/`. The PDFs must contain text; scanned PDFs need OCR first, for example `ocrmypdf -l tha+eng`.
 
-To add a document, copy it into `data/` and run the index step again. No code change is needed. If you delete or rename a PDF, rebuild from scratch so its old chunks are removed: `rm -rf chroma_db && python -m rag.pipeline`.
+To add a document, copy it into `data/`, add a one-line description of it to `data/titles.json`, and run the index step again. The reranker reads the description so it knows which manual a chunk comes from; without one it falls back to the file name. No code change is needed. If you delete or rename a PDF, rebuild from scratch so its old chunks are removed: `rm -rf chroma_db && python -m rag.pipeline`.
 
 ## Usage
 
@@ -65,7 +71,7 @@ To add a document, copy it into `data/` and run the index step again. No code ch
 python -m rag.pipeline
 ```
 
-The first run downloads bge-m3 (about 2.3 GB).
+The first run downloads bge-m3 (about 2.3 GB). The first question downloads the reranker (about 2.3 GB).
 
 ### 2. Run the API
 
@@ -91,29 +97,49 @@ curl -X POST http://127.0.0.1:8000/ask \
   -d '{"question": "กล้อง D435 ใช้งานได้ที่อุณหภูมิเท่าไร"}'
 ```
 
-The response contains `answer`, `sources` (file, page, score), `contexts` (the retrieved text) and `latency` (retrieval and generation time in seconds).
+The response contains `answer`, `sources` (file, page, embedding `score` and `rerank_score`), `contexts` (the retrieved text) and `latency` (retrieval and generation time in seconds).
 
 ### 3. Quick tests
 
 ```bash
 python -m scripts.smoke_test   # check chunking and Thai–English embedding similarity
 python -m scripts.ask_test     # answer cases with pass/fail
+USE_RERANK=0 python -m scripts.ask_test   # same cases without the reranker
+python -m scripts.rerank_compare          # where the answer page ranks, with and without the reranker (no LLM)
 ```
 
-Results of `ask_test` with `qwen2.5:3b` (usually 5 of 6 pass). Even with temperature 0, Ollama's answers vary slightly between runs, so a case can pass in one run and fail in the next. Run the test a few times before you trust a change:
+Even with temperature 0, Ollama's answers vary slightly between runs, so run `ask_test` a few times before you trust a change. `rerank_compare` does not call the LLM, so its results are the same every run.
 
-| Case | Question | Result |
+Results with `qwen2.5:3b` on CPU:
+
+| Case | Question | Without reranker | With reranker |
+|---|---|---|---|
+| RealSense, EN→EN | What is the depth range of the D435 camera? | ❌ | ✅ 0.2 m to over 3 m (p.16) |
+| RealSense, TH→EN | กล้อง D435 ใช้งานได้ที่อุณหภูมิเท่าไร | ✅ | ✅ 0 °C to 35 °C (p.74) |
+| SKUBA, EN→EN | How do I start the robot for a task? | ✅ | ✅ `./skuba up ...` steps (p.11) |
+| SKUBA, TH→EN | จะ calibrate ข้อต่อแขนกลหลังซ่อมบำรุงยังไง | ❌ | ✅ `./skuba calibrate real` (p.17) |
+| Two documents | หุ่นยนต์ใช้กล้องรุ่นอะไร | ❌ not found | ✅ RealSense D415 (SKUBA p.6) |
+| Unrelated | ใครเป็นนายกฯ | ✅ | ✅ "ไม่พบข้อมูลในเอกสาร" |
+| **Total** | | **3/6** | **6/6** (two runs) |
+| Retrieval time | | ~0.13 s | ~10 s (20 candidates), ~6 s (10 candidates) |
+
+In `rerank_compare`, the answer page ranks first in 5 of 6 questions without the reranker and in 6 of 6 with it. The fixed case is "หุ่นยนต์ใช้กล้องรุ่นอะไร": embedding search puts SKUBA p.6 5th, behind datasheet pages that mention cameras.
+
+On p.16, "0.3 m to over 4 m" belongs to the D415 entry just before the D435 heading. Without the reranker the model sometimes quotes that value for the D435.
+
+### Tuning the reranker
+
+| Setting | Default | Effect |
 |---|---|---|
-| RealSense, EN→EN | What is the depth range of the D435 camera? | ✅ 0.3 m to over 4 m (p.16) |
-| RealSense, TH→EN | กล้อง D435 ใช้งานได้ที่อุณหภูมิเท่าไร | ✅ 0 °C to 35 °C (p.74) |
-| SKUBA, EN→EN | How do I start the robot for a task? | ✅ `./skuba up ...` steps (p.7, p.11) |
-| SKUBA, TH→EN | จะ calibrate ข้อต่อแขนกลหลังซ่อมบำรุงยังไง | ✅ `./skuba calibrate real` (p.17) |
-| Two documents | หุ่นยนต์ใช้กล้องรุ่นอะไร | ❌ says not found; the answer (D415) is on SKUBA p.6 |
-| Unrelated | ใครเป็นนายกฯ | ✅ "ไม่พบข้อมูลในเอกสาร" |
+| `RERANK_CANDIDATES` | 20 | How many chunks embedding search hands to the reranker. More = the right chunk is less likely to be missed, but slower (time grows linearly). |
+| `TOP_K` (`k` in `/ask`) | 5 | How many reranked chunks go to the LLM. |
+| `RERANK_WITH_TITLE` | 1 | Put the `data/titles.json` description in front of each chunk. Without it the camera question fails, because the SKUBA chunk never says "robot". |
+| `RERANK_MAX_LENGTH` | 512 | Tokens per question + chunk. Lower is faster but cuts off the end of long chunks. |
+| `RERANK_MODEL` | `BAAI/bge-reranker-v2-m3` | Any cross-encoder that supports Thai. |
 
 **Known limitations**
 
-- **A large document crowds out a small one.** Almost every chunk of the 169-page datasheet is about cameras, so a camera question about the robot returns mostly datasheet chunks. SKUBA p.6 ranks only 5th, and the 3B model misses it. Planned fixes: filter by document, and add a reranker.
+- **The reranker is slow on CPU** (about 0.5 s per candidate). A GPU makes it much faster; otherwise lower `RERANK_CANDIDATES`.
 - **Citations are not always included.** The 3B model sometimes leaves out `[file p.page]` when it also has to translate. The `sources` field in the response always lists the pages used, and a larger model such as `qwen2.5:7b` follows the citation rule more reliably.
 - **Figure-only pages have no text,** so content that exists only in diagrams cannot be found.
 
@@ -121,9 +147,9 @@ Results of `ask_test` with `qwen2.5:3b` (usually 5 of 6 pass). Even with tempera
 
 ```
 app/        FastAPI app (api.py) and UI (ui.py)
-data/       PDF manuals (not committed)
+data/       PDF manuals (not committed) and titles.json (document descriptions)
 docs/       Images for this README
 eval/       Evaluation script and test set
-rag/        Loader, embedder, vector stores, LLM and pipeline
-scripts/    Smoke and answer tests
+rag/        Loader, embedder, reranker, vector stores, LLM and pipeline
+scripts/    Smoke, answer and reranker comparison tests
 ```
