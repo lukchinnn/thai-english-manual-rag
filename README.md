@@ -4,6 +4,13 @@ Ask questions about technical manuals in **Thai or English** and get answers tha
 
 Retrieval uses the multilingual [BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3) embedding model, so a Thai question such as "กล้อง D435 ใช้งานได้ที่อุณหภูมิเท่าไร" finds the English passage about operating temperature.
 
+The current index covers two documents (431 chunks):
+
+| Document | Pages | Contents |
+|---|---|---|
+| Intel RealSense D400 Series Datasheet (Sep 2023) | 169 | Camera specs, depth range, thermal limits |
+| SKUBA Cheesecake System Documentation | 25 | RoboCup@Home robot: tech stack, hardware, how to run tasks, calibration |
+
 ## How it works
 
 ```
@@ -48,6 +55,8 @@ OLLAMA_MODEL=qwen2.5:3b
 
 Put your PDF manuals in `data/`. The PDFs must contain text; scanned PDFs need OCR first, for example `ocrmypdf -l tha+eng`.
 
+To add a document, copy it into `data/` and run the index step again. No code change is needed. If you delete or rename a PDF, rebuild from scratch so its old chunks are removed: `rm -rf chroma_db && python -m rag.pipeline`.
+
 ## Usage
 
 ### 1. Build the index
@@ -88,18 +97,25 @@ The response contains `answer`, `sources` (file, page, score), `contexts` (the r
 
 ```bash
 python -m scripts.smoke_test   # check chunking and Thai–English embedding similarity
-python -m scripts.ask_test     # three answer cases
+python -m scripts.ask_test     # answer cases with pass/fail
 ```
 
-Results of `ask_test` on the Intel RealSense D400 datasheet with `qwen2.5:3b`:
+Results of `ask_test` with `qwen2.5:3b` (usually 5 of 6 pass). Even with temperature 0, Ollama's answers vary slightly between runs, so a case can pass in one run and fail in the next. Run the test a few times before you trust a change:
 
-| Case | Question | Top score | Result |
-|---|---|---|---|
-| Answer in the document | What is the depth range of the D435 camera? | 0.683 | 0.3 m to over 4 m, cited [p.16] ✅ |
-| Thai question, English document | กล้อง D435 ใช้งานได้ที่อุณหภูมิเท่าไร | 0.660 | 0 °C to 35 °C (correct, but no citation) ⚠️ |
-| Unrelated question | ใครเป็นนายกฯ | 0.414 | "ไม่พบข้อมูลในเอกสาร" ✅ |
+| Case | Question | Result |
+|---|---|---|
+| RealSense, EN→EN | What is the depth range of the D435 camera? | ✅ 0.3 m to over 4 m (p.16) |
+| RealSense, TH→EN | กล้อง D435 ใช้งานได้ที่อุณหภูมิเท่าไร | ✅ 0 °C to 35 °C (p.74) |
+| SKUBA, EN→EN | How do I start the robot for a task? | ✅ `./skuba up ...` steps (p.7, p.11) |
+| SKUBA, TH→EN | จะ calibrate ข้อต่อแขนกลหลังซ่อมบำรุงยังไง | ✅ `./skuba calibrate real` (p.17) |
+| Two documents | หุ่นยนต์ใช้กล้องรุ่นอะไร | ❌ says not found; the answer (D415) is on SKUBA p.6 |
+| Unrelated | ใครเป็นนายกฯ | ✅ "ไม่พบข้อมูลในเอกสาร" |
 
-The 3B model sometimes leaves out the citation when it also has to translate. A larger model such as `qwen2.5:7b` follows the citation rule more reliably.
+**Known limitations**
+
+- **A large document crowds out a small one.** Almost every chunk of the 169-page datasheet is about cameras, so a camera question about the robot returns mostly datasheet chunks. SKUBA p.6 ranks only 5th, and the 3B model misses it. Planned fixes: filter by document, and add a reranker.
+- **Citations are not always included.** The 3B model sometimes leaves out `[file p.page]` when it also has to translate. The `sources` field in the response always lists the pages used, and a larger model such as `qwen2.5:7b` follows the citation rule more reliably.
+- **Figure-only pages have no text,** so content that exists only in diagrams cannot be found.
 
 ## Project structure
 
