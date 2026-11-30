@@ -110,7 +110,7 @@ python -m scripts.rerank_compare          # where the answer page ranks, with an
 
 Even with temperature 0, Ollama's answers vary slightly between runs, so run `ask_test` a few times before you trust a change. `rerank_compare` does not call the LLM, so its results are the same every run.
 
-Results with `qwen2.5:3b` on CPU:
+Results with `qwen2.5:3b`, reranker on CPU. These six questions were also used to tune the reranker, so use the [benchmark](#benchmark) below to compare configs:
 
 | Case | Question | Without reranker | With reranker |
 |---|---|---|---|
@@ -127,6 +127,30 @@ In `rerank_compare`, the answer page ranks first in 5 of 6 questions without the
 
 On p.16, "0.3 m to over 4 m" belongs to the D415 entry just before the D435 heading. Without the reranker the model sometimes quotes that value for the D435.
 
+### Benchmark
+
+`eval/testset.jsonl`: 31 answerable questions and 6 that should be refused. All measured rows come from one session on an RTX 5070 Laptop GPU (8 GB): top-5, overlap 150, one run per config.
+
+| Config | Hit@5 | Groundedness (1–5) | Refusal | Latency (s) |
+|---|---|---|---|---|
+| Chroma, chunk 800, qwen2.5:3b | 81% (25/31) | 1.87 | 6/6 | 0.54 |
+| MongoDB, chunk 800, qwen2.5:3b | | | | |
+| Chroma, chunk 400, qwen2.5:3b | 84% (26/31) | 2.07 | 6/6 | 0.43 |
+| Chroma + reranker, chunk 800, qwen2.5:3b | 90% (28/31) | 1.74 | 6/6 | 0.76 |
+| Chroma, chunk 800, Gemini | | | | |
+
+Blank rows have not been measured. Reproduce a row with `python -m eval.benchmark`. Latency is the median retrieval + generation time on answerable questions. Do not compare configs by groundedness: `qwen2.5:3b` judges its own answers, gives 1 to many correct ones, and scored chunk 400 1.58 in one run and 2.07 in the next.
+
+Answers checked by hand against the reference (value correct; citations not graded):
+
+| Config | Correct | Wrongly refused | Wrong answer |
+|---|---|---|---|
+| Chroma, chunk 800 | 20/31 | 5 | 6 |
+| Chroma, chunk 400 | 18/31 | 3 | 10 |
+| Chroma + reranker, chunk 800 | 20/31 | 1 | 10 |
+
+**Choice:** Chroma with chunk 800 and no reranker is the safest of the three with `qwen2.5:3b`. The reranker finds the most answer pages (28/31), but correct answers stay at 20/31: refusals turn into wrong answers as often as right ones, which is worse for technical manuals. The reranker becomes worth re-testing with a stronger LLM; with 31 questions, small differences here are not conclusive.
+
 ### Tuning the reranker
 
 | Setting | Default | Effect |
@@ -139,7 +163,7 @@ On p.16, "0.3 m to over 4 m" belongs to the D415 entry just before the D435 head
 
 **Known limitations**
 
-- **The reranker is slow on CPU** (about 0.5 s per candidate). A GPU makes it much faster; otherwise lower `RERANK_CANDIDATES`.
+- **The reranker is slow on CPU** (about 0.5 s per candidate). On the GPU above, retrieval with 20 candidates takes 0.18 s.
 - **Citations are not always included.** The 3B model sometimes leaves out `[file p.page]` when it also has to translate. The `sources` field in the response always lists the pages used, and a larger model such as `qwen2.5:7b` follows the citation rule more reliably.
 - **Figure-only pages have no text,** so content that exists only in diagrams cannot be found.
 
