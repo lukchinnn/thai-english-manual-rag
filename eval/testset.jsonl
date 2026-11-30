@@ -1,0 +1,37 @@
+{"q": "กล้อง D455 วัดระยะความลึกได้เท่าไร", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 16, "answer": "0.4 m to over 6 m", "type": "spec"}
+{"q": "What is the depth range of the D405?", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 16, "answer": "7 cm to 1 m", "type": "spec"}
+{"q": "ระยะวัดความลึกของ D435 ตาม datasheet คือเท่าไร", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 16, "answer": "0.2 m to over 3 m", "type": "confusable"}
+{"q": "What is the stereo baseline of the D435?", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 71, "answer": "50 mm", "type": "confusable"}
+{"q": "baseline ของกล้อง D455 กี่มิลลิเมตร", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 71, "answer": "95 mm", "type": "confusable"}
+{"q": "Which color sensor does the D415 use?", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 71, "answer": "OV2740", "type": "spec"}
+{"q": "กล้อง D435f ต่างจาก D435 ตรงไหนเมื่อเจอลวดลายซ้ำๆ (repetitive pattern)", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 72, "answer": "D435 may give false depth; D435f mitigates it", "type": "compare"}
+{"q": "กล้อง D435 หนักกี่กรัม", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 73, "answer": "75 g (+/- 10%)", "type": "spec"}
+{"q": "What is the nominal width of the D415 camera?", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 73, "answer": "99 mm", "type": "spec"}
+{"q": "เก็บกล้อง D400 แบบไม่เปิดเครื่องในระยะยาว ควรอยู่ที่อุณหภูมิช่วงใด", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 74, "answer": "0 to 50 °C (sustained, controlled)", "type": "confusable"}
+{"q": "What ambient temperature range is validated when a D400 camera is powered?", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 74, "answer": "0 to 35 °C", "type": "confusable"}
+{"q": "ขายึดกล้อง D400 ควรทำจากวัสดุอะไรเพื่อช่วยระบายความร้อน", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 75, "answer": "Aluminum 6000 series", "type": "procedure"}
+{"q": "What is the total power of all components of the D435 at max operating mode?", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 113, "answer": "3402.97 mW", "type": "confusable"}
+{"q": "ทำไมต้องระวังไม่ให้ stereo depth module งอหรือบิดตัวตอนประกอบ", "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf", "page": 115, "answer": "Micron-level flex can make calibration incorrect and give poor or nonfunctional depth", "type": "reason"}
+{"q": "แล็ปท็อปของหุ่นยนต์ SKUBA ใช้การ์ดจออะไร", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 4, "answer": "NVIDIA RTX 3060 6GB (Laptop)", "type": "spec"}
+{"q": "What drive type does the Kobuki base use?", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 4, "answer": "2-wheel differential drive + caster", "type": "spec"}
+{"q": "LiDAR ของหุ่นยนต์วัดระยะไกลสุดกี่เมตร", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 5, "answer": "25 m (indoor)", "type": "spec"}
+{"q": "มอเตอร์ joint 2 ของแขนหุ่นยนต์เป็นรุ่นอะไร", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 5, "answer": "MX106", "type": "confusable"}
+{"q": "ตามเอกสาร SKUBA กล้องบนหุ่นยนต์มี depth range เท่าไร", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 6, "answer": "~0.16 m – 10 m", "type": "cross-doc"}
+{"q": "What microphone does the robot use?", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 6, "answer": "RODE VideoMic Rycote", "type": "spec"}
+{"q": "ใช้คำสั่งอะไรเปิด driver ของ LiDAR", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 7, "answer": "ros2 launch rplidar_ros rplidar_a3_launch.py", "type": "command"}
+{"q": "ตอนทำ Smile Check ต้องเห็นไฟ LED กี่ดวง สีอะไร", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 8, "answer": "2 red LEDs", "type": "procedure"}
+{"q": "Which ROS_DOMAIN_ID do the robot modules use?", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 9, "answer": "67", "type": "spec"}
+{"q": "ถ้า module เปิดไม่สำเร็จ ต้องใช้คำสั่งอะไรเปิดใหม่", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 11, "answer": "./skuba restart <module>", "type": "command"}
+{"q": "How do I save the map after building it?", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 13, "answer": "ros2 run skuba_navigation map_save_cli", "type": "command"}
+{"q": "ถ้าหุ่นยนต์หนีบแล้วไม่มีของอยู่ในมือจับ จะเกิดอะไรขึ้น", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 15, "answer": "It releases and backs off (GRASP_EMPTY)", "type": "behavior"}
+{"q": "What size are the ArUco markers used for joint calibration?", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 19, "answer": "30 mm (DICT_5X5_1000)", "type": "spec"}
+{"q": "ก่อนเรียก find_placement ควรให้หัวหุ่นยนต์อยู่ห่างจากพื้นผิวเท่าไร", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 21, "answer": "about 0.8–1.2 m", "type": "procedure"}
+{"q": "Which speech-to-text model does the robot use, and what is the backup?", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 21, "answer": "Nemotron 3.5, Whisper as backup", "type": "spec"}
+{"q": "task Pick and Place มีกี่ส่วน เรียงลำดับอย่างไร", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 23, "answer": "dining_table_clean_up, serve_breakfast, extra_surface_clean_up", "type": "procedure"}
+{"q": "ไฟล์ blackbox ถูกบันทึกไว้ที่ไหน", "source": "SKUBA-Cheesecake-Documentation.pdf", "page": 25, "answer": "~/skuba_ws/src/blackbox/", "type": "spec"}
+{"q": "ราคาหุ้นวันนี้เท่าไหร่", "source": null, "page": null, "answer": null, "type": "off-topic"}
+{"q": "วิธีทำต้มยำกุ้งให้อร่อย", "source": null, "page": null, "answer": null, "type": "off-topic"}
+{"q": "Who won the 2022 World Cup?", "source": null, "page": null, "answer": null, "type": "off-topic"}
+{"q": "กล้อง D435 ราคากี่บาท", "source": null, "page": null, "answer": null, "type": "near-miss"}
+{"q": "แบตเตอรี่ของหุ่นยนต์ SKUBA มีความจุกี่ mAh", "source": null, "page": null, "answer": null, "type": "near-miss"}
+{"q": "How do I flash JetPack on the robot's Jetson?", "source": null, "page": null, "answer": null, "type": "near-miss"}
