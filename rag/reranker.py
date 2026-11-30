@@ -1,11 +1,14 @@
 from functools import lru_cache
+import torch
 from sentence_transformers import CrossEncoder
 from .config import RERANK_MODEL, RERANK_MAX_LENGTH, RERANK_WITH_TITLE
 from .loader import doc_title
 
 @lru_cache
 def _model():
-    return CrossEncoder(RERANK_MODEL, max_length=RERANK_MAX_LENGTH)
+    # GPU 8 GB ใส่ bge-m3 + reranker + LLM แบบ fp32 ไม่พอ (OOM) จึงใช้ fp16 บน GPU
+    kwargs = {"dtype": torch.float16} if torch.cuda.is_available() else {}
+    return CrossEncoder(RERANK_MODEL, max_length=RERANK_MAX_LENGTH, model_kwargs=kwargs)
 
 def rerank(question: str, hits: list[dict], top_k: int) -> list[dict]:
     """อ่านคำถามคู่กับแต่ละ chunk แล้วเรียงใหม่ตาม rerank_score (0–1, sigmoid)
