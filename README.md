@@ -47,7 +47,7 @@ pip install -r requirements.txt
 ollama pull qwen2.5:3b
 ```
 
-Create a `.env` file:
+Create a `.env` file from the example (`cp .env.example .env`), then edit it:
 
 ```env
 VECTOR_BACKEND=chroma        # chroma | mongo
