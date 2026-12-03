@@ -3,8 +3,14 @@ from pymongo.operations import SearchIndexModel
 from .config import MONGODB_URI
 
 class MongoStore:
-    def __init__(self, db: str = "rag", col: str = "chunks", index: str = "vector_index"):
-        self.col = MongoClient(MONGODB_URI)[db][col]
+    """MongoDB Atlas Vector Search backend with the same add/search interface as ChromaStore."""
+
+    def __init__(self, db: str = "rag", col: str = "chunks", index: str = "vector_index", collection=None):
+        if collection is None:
+            if not MONGODB_URI:
+                raise RuntimeError("MONGODB_URI is not set. Add it to .env or use VECTOR_BACKEND=chroma.")
+            collection = MongoClient(MONGODB_URI)[db][col]
+        self.col = collection
         self.index = index
 
     def add(self, chunks: list[dict], vectors: list[list[float]]):
@@ -25,9 +31,14 @@ class MongoStore:
             {"$project": {"_id": 0, "text": 1, "source": 1, "page": 1,
                           "score": {"$meta": "vectorSearchScore"}}},
         ]
-        return list(self.col.aggregate(pipeline))
+        hits = list(self.col.aggregate(pipeline))
+        for h in hits:
+            # Atlas reports cosine similarity as (1 + cos) / 2. Convert it back so scores match ChromaStore.
+            h["score"] = 2 * h["score"] - 1
+        return hits
 
     def create_index(self, dims: int = 1024):
+        """Create the vector search index once after the first ingest (1024 = bge-m3 dimensions)."""
         self.col.create_search_index(SearchIndexModel(
             name=self.index, type="vectorSearch",
             definition={"fields": [

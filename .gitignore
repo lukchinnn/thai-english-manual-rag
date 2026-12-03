@@ -2,4 +2,10 @@
 .env
 chroma_db/
 __pycache__/
+.pytest_cache/
+runs/
+
+# PDFs are not committed except the SKUBA documentation (shared with the team's permission).
+# Download the Intel datasheet yourself; see README.
 data/*.pdf
+!data/SKUBA-Cheesecake-Documentation.pdf

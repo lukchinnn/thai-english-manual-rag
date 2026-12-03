@@ -1,0 +1,8 @@
+# Unit tests only. No torch or models, so they run quickly on CI.
+pypdf==7.1.1
+chromadb==1.5.9
+pymongo==4.18.3
+fastapi==0.162.5
+python-dotenv==1.2.4
+httpx==0.28.1
+pytest==9.2.0

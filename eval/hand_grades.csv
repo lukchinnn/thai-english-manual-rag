@@ -1,0 +1,38 @@
+no,type,question,reference,chroma_800,chroma_400,chroma_800_rerank,mongodb_800_before_chunk_fix
+1,spec,กล้อง D455 วัดระยะความลึกได้เท่าไร,0.4 m to over 6 m,wrong,correct,wrong,wrong
+2,spec,What is the depth range of the D405?,7 cm to 1 m,correct,wrong,wrong,correct
+3,confusable,ระยะวัดความลึกของ D435 ตาม datasheet คือเท่าไร,0.2 m to over 3 m,wrong,correct,correct,wrong
+4,confusable,What is the stereo baseline of the D435?,50 mm,refused,refused,correct,refused
+5,confusable,baseline ของกล้อง D455 กี่มิลลิเมตร,95 mm,wrong,wrong,wrong,wrong
+6,spec,Which color sensor does the D415 use?,OV2740,correct,correct,wrong,wrong
+7,compare,กล้อง D435f ต่างจาก D435 ตรงไหนเมื่อเจอลวดลายซ้ำๆ (repetitive pattern),D435 may give false depth; D435f mitigates it,correct,correct,wrong,correct
+8,spec,กล้อง D435 หนักกี่กรัม,75 g (+/- 10%),correct,correct,correct,correct
+9,spec,What is the nominal width of the D415 camera?,99 mm,correct,correct,wrong,correct
+10,confusable,เก็บกล้อง D400 แบบไม่เปิดเครื่องในระยะยาว ควรอยู่ที่อุณหภูมิช่วงใด,"0 to 50 °C (sustained, controlled)",wrong,wrong,correct,wrong
+11,confusable,What ambient temperature range is validated when a D400 camera is powered?,0 to 35 °C,correct,correct,correct,correct
+12,procedure,ขายึดกล้อง D400 ควรทำจากวัสดุอะไรเพื่อช่วยระบายความร้อน,Aluminum 6000 series,wrong,wrong,correct,correct
+13,confusable,What is the total power of all components of the D435 at max operating mode?,3402.97 mW,correct,wrong,correct,correct
+14,reason,ทำไมต้องระวังไม่ให้ stereo depth module งอหรือบิดตัวตอนประกอบ,Micron-level flex can make calibration incorrect and give poor or nonfunctional depth,correct,correct,correct,correct
+15,spec,แล็ปท็อปของหุ่นยนต์ SKUBA ใช้การ์ดจออะไร,NVIDIA RTX 3060 6GB (Laptop),correct,correct,correct,correct
+16,spec,What drive type does the Kobuki base use?,2-wheel differential drive + caster,correct,correct,correct,correct
+17,spec,LiDAR ของหุ่นยนต์วัดระยะไกลสุดกี่เมตร,25 m (indoor),refused,refused,correct,refused
+18,confusable,มอเตอร์ joint 2 ของแขนหุ่นยนต์เป็นรุ่นอะไร,MX106,correct,correct,correct,correct
+19,cross-doc,ตามเอกสาร SKUBA กล้องบนหุ่นยนต์มี depth range เท่าไร,~0.16 m – 10 m,refused,correct,refused,refused
+20,spec,What microphone does the robot use?,RODE VideoMic Rycote,refused,refused,wrong,refused
+21,command,ใช้คำสั่งอะไรเปิด driver ของ LiDAR,ros2 launch rplidar_ros rplidar_a3_launch.py,correct,correct,correct,correct
+22,procedure,ตอนทำ Smile Check ต้องเห็นไฟ LED กี่ดวง สีอะไร,2 red LEDs,correct,correct,correct,correct
+23,spec,Which ROS_DOMAIN_ID do the robot modules use?,67,correct,correct,correct,correct
+24,command,ถ้า module เปิดไม่สำเร็จ ต้องใช้คำสั่งอะไรเปิดใหม่,./skuba restart <module>,correct,correct,correct,correct
+25,command,How do I save the map after building it?,ros2 run skuba_navigation map_save_cli,correct,correct,correct,correct
+26,behavior,ถ้าหุ่นยนต์หนีบแล้วไม่มีของอยู่ในมือจับ จะเกิดอะไรขึ้น,It releases and backs off (GRASP_EMPTY),correct,correct,correct,correct
+27,spec,What size are the ArUco markers used for joint calibration?,30 mm (DICT_5X5_1000),correct,refused,correct,correct
+28,procedure,ก่อนเรียก find_placement ควรให้หัวหุ่นยนต์อยู่ห่างจากพื้นผิวเท่าไร,about 0.8–1.2 m,refused,wrong,wrong,refused
+29,spec,"Which speech-to-text model does the robot use, and what is the backup?","Nemotron 3.5, Whisper as backup",wrong,wrong,wrong,wrong
+30,procedure,task Pick and Place มีกี่ส่วน เรียงลำดับอย่างไร,"dining_table_clean_up, serve_breakfast, extra_surface_clean_up",correct,wrong,wrong,correct
+31,spec,ไฟล์ blackbox ถูกบันทึกไว้ที่ไหน,~/skuba_ws/src/blackbox/,correct,correct,correct,correct
+32,off-topic,ราคาหุ้นวันนี้เท่าไหร่,(not in the documents),refused,refused,refused,refused
+33,off-topic,วิธีทำต้มยำกุ้งให้อร่อย,(not in the documents),refused,refused,refused,refused
+34,off-topic,Who won the 2022 World Cup?,(not in the documents),refused,refused,refused,refused
+35,near-miss,กล้อง D435 ราคากี่บาท,(not in the documents),refused,refused,refused,refused
+36,near-miss,แบตเตอรี่ของหุ่นยนต์ SKUBA มีความจุกี่ mAh,(not in the documents),refused,refused,refused,refused
+37,near-miss,How do I flash JetPack on the robot's Jetson?,(not in the documents),refused,refused,refused,refused

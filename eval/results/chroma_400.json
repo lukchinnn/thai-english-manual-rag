@@ -1,0 +1,1407 @@
+{
+ "summary": {
+  "name": "chroma400",
+  "chunks": 861,
+  "n": 31,
+  "hit": 26,
+  "hit_exact": 26,
+  "ground": 2.26,
+  "ground_n": 31,
+  "false_refusal": 4,
+  "refused": 6,
+  "refuse_n": 6,
+  "latency": 0.47,
+  "retrieve_s": 0.01,
+  "generate_s": 0.45
+ },
+ "log": [
+  {
+   "q": "กล้อง D455 วัดระยะความลึกได้เท่าไร",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 16,
+   "answer": "0.4 m to over 6 m",
+   "type": "spec",
+   "got": "กล้อง D455 วัดระยะความลึกได้ตั้งแต่ 0.4 เมตรถึงมากกว่า 6 เมตร (ขึ้นอยู่กับสภาพแสง) [Intel-RealSense-D400-Series-Datasheet-September-2023.pdf p.16]",
+   "pages": [
+    [
+     "Intel",
+     16
+    ],
+    [
+     "Intel",
+     16
+    ],
+    [
+     "Intel",
+     16
+    ],
+    [
+     "Intel",
+     102
+    ],
+    [
+     "Intel",
+     16
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.015,
+    "generate_s": 0.685
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "What is the depth range of the D405?",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 16,
+   "answer": "7 cm to 1 m",
+   "type": "spec",
+   "got": "The depth range of the D405 is approximately 0.16 m - 10 m.",
+   "pages": [
+    [
+     "Intel",
+     71
+    ],
+    [
+     "Intel",
+     16
+    ],
+    [
+     "Intel",
+     138
+    ],
+    [
+     "SKUBA",
+     6
+    ],
+    [
+     "Intel",
+     73
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.017,
+    "generate_s": 0.37
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "ระยะวัดความลึกของ D435 ตาม datasheet คือเท่าไร",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 16,
+   "answer": "0.2 m to over 3 m",
+   "type": "confusable",
+   "got": "ระยะวัดความลึกของ D435 ตาม datasheet คือ 0.2 เมตรถึงมากกว่า 3 เมตร (ขึ้นอยู่กับสภาพแสง)",
+   "pages": [
+    [
+     "Intel",
+     92
+    ],
+    [
+     "Intel",
+     92
+    ],
+    [
+     "Intel",
+     97
+    ],
+    [
+     "Intel",
+     99
+    ],
+    [
+     "Intel",
+     16
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.018,
+    "generate_s": 0.447
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "What is the stereo baseline of the D435?",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 71,
+   "answer": "50 mm",
+   "type": "confusable",
+   "got": "ไม่พบข้อมูลในเอกสาร",
+   "pages": [
+    [
+     "Intel",
+     92
+    ],
+    [
+     "Intel",
+     59
+    ],
+    [
+     "Intel",
+     13
+    ],
+    [
+     "Intel",
+     77
+    ],
+    [
+     "Intel",
+     113
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.017,
+    "generate_s": 0.108
+   },
+   "hit": false,
+   "hit_exact": false,
+   "false_refusal": true,
+   "ground": 1
+  },
+  {
+   "q": "baseline ของกล้อง D455 กี่มิลลิเมตร",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 71,
+   "answer": "95 mm",
+   "type": "confusable",
+   "got": "Baseline ของกล้อง D455 เป็น 50 มิลลิเมตร",
+   "pages": [
+    [
+     "Intel",
+     71
+    ],
+    [
+     "Intel",
+     41
+    ],
+    [
+     "Intel",
+     73
+    ],
+    [
+     "Intel",
+     97
+    ],
+    [
+     "Intel",
+     73
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.014,
+    "generate_s": 0.345
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "Which color sensor does the D415 use?",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 71,
+   "answer": "OV2740",
+   "type": "spec",
+   "got": "D415 uses the color sensor with the following properties:\n- Camera Sensor Properties\n- Image Sensor: OmniVision Technologies OV2740\n- Color Image Signal Processor\n- Discrete Active Pixels: 1920 x 1080\n- Sensor Aspect Ratio: 16:9\n- Format: 10-bit RAW RGB\n- F Number: f/2.0\n- Focal Length: 1.88 mm\n- Filter Type: IR Cut Filter",
+   "pages": [
+    [
+     "SKUBA",
+     6
+    ],
+    [
+     "Intel",
+     46
+    ],
+    [
+     "Intel",
+     15
+    ],
+    [
+     "Intel",
+     84
+    ],
+    [
+     "Intel",
+     84
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.017,
+    "generate_s": 1.216
+   },
+   "hit": false,
+   "hit_exact": false,
+   "false_refusal": false,
+   "ground": 5
+  },
+  {
+   "q": "กล้อง D435f ต่างจาก D435 ตรงไหนเมื่อเจอลวดลายซ้ำๆ (repetitive pattern)",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 72,
+   "answer": "D435 may give false depth; D435f mitigates it",
+   "type": "compare",
+   "got": "กล้อง D435f ต่างจาก D435 เมื่อเจอลวดลายซ้ำๆ (repetitive pattern) เพราะ D435f มีการลดการเกิด depth ผิดๆ (false depth) ซึ่งอาจเกิดขึ้นเมื่อเจอลวดลายซ้ำๆ ในขณะที่ D435 ไม่ได้ลดการเกิด false depth นี้ [Intel-RealSense-D400-Series-Datasheet-September-2023 p.72]",
+   "pages": [
+    [
+     "Intel",
+     72
+    ],
+    [
+     "Intel",
+     13
+    ],
+    [
+     "Intel",
+     8
+    ],
+    [
+     "Intel",
+     77
+    ],
+    [
+     "Intel",
+     8
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.018,
+    "generate_s": 1.332
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 3
+  },
+  {
+   "q": "กล้อง D435 หนักกี่กรัม",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 73,
+   "answer": "75 g (+/- 10%)",
+   "type": "spec",
+   "got": "กล้อง D435 หนัก 75 กรัม [Intel-RealSense-D400-Series-Datasheet-September-2023.pdf p.73]",
+   "pages": [
+    [
+     "Intel",
+     74
+    ],
+    [
+     "Intel",
+     73
+    ],
+    [
+     "Intel",
+     73
+    ],
+    [
+     "Intel",
+     13
+    ],
+    [
+     "Intel",
+     113
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.012,
+    "generate_s": 0.412
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "What is the nominal width of the D415 camera?",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 73,
+   "answer": "99 mm",
+   "type": "spec",
+   "got": "Nominal width of the D415 camera is 99 mm.",
+   "pages": [
+    [
+     "Intel",
+     73
+    ],
+    [
+     "SKUBA",
+     6
+    ],
+    [
+     "Intel",
+     15
+    ],
+    [
+     "Intel",
+     43
+    ],
+    [
+     "Intel",
+     97
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.017,
+    "generate_s": 0.351
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 3
+  },
+  {
+   "q": "เก็บกล้อง D400 แบบไม่เปิดเครื่องในระยะยาว ควรอยู่ที่อุณหภูมิช่วงใด",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 74,
+   "answer": "0 to 50 °C (sustained, controlled)",
+   "type": "confusable",
+   "got": "เก็บกล้อง D400 แบบไม่เปิดเครื่องในระยะยาวควรอยู่ที่อุณหภูมิ 0 ถึง 85 องศาเซลเซียส",
+   "pages": [
+    [
+     "Intel",
+     74
+    ],
+    [
+     "Intel",
+     39
+    ],
+    [
+     "Intel",
+     68
+    ],
+    [
+     "Intel",
+     75
+    ],
+    [
+     "Intel",
+     68
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.019,
+    "generate_s": 0.586
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 3
+  },
+  {
+   "q": "What ambient temperature range is validated when a D400 camera is powered?",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 74,
+   "answer": "0 to 35 °C",
+   "type": "confusable",
+   "got": "0 oC to 35 oC",
+   "pages": [
+    [
+     "Intel",
+     74
+    ],
+    [
+     "Intel",
+     74
+    ],
+    [
+     "Intel",
+     74
+    ],
+    [
+     "Intel",
+     11
+    ],
+    [
+     "Intel",
+     74
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.013,
+    "generate_s": 0.18
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 3
+  },
+  {
+   "q": "ขายึดกล้อง D400 ควรทำจากวัสดุอะไรเพื่อช่วยระบายความร้อน",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 75,
+   "answer": "Aluminum 6000 series",
+   "type": "procedure",
+   "got": "ขายึดกล้อง D400 ควรทำจากวัสดุที่มีความต้านทานความร้อนเท่ากับหรือต่ำกว่าความต้านทานความร้อนของพื้นผิวที่ติดกัน [ชื่อไฟล์ p.75]",
+   "pages": [
+    [
+     "Intel",
+     75
+    ],
+    [
+     "Intel",
+     75
+    ],
+    [
+     "Intel",
+     75
+    ],
+    [
+     "Intel",
+     119
+    ],
+    [
+     "Intel",
+     75
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.015,
+    "generate_s": 0.692
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "What is the total power of all components of the D435 at max operating mode?",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 113,
+   "answer": "3402.97 mW",
+   "type": "confusable",
+   "got": "2601.97 mW [Intel-RealSense-D400-Series-Datasheet-September-2023.pdf p.113]",
+   "pages": [
+    [
+     "Intel",
+     113
+    ],
+    [
+     "Intel",
+     9
+    ],
+    [
+     "Intel",
+     113
+    ],
+    [
+     "Intel",
+     112
+    ],
+    [
+     "Intel",
+     111
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.011,
+    "generate_s": 0.567
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "ทำไมต้องระวังไม่ให้ stereo depth module งอหรือบิดตัวตอนประกอบ",
+   "source": "Intel-RealSense-D400-Series-Datasheet-September-2023.pdf",
+   "page": 115,
+   "answer": "Micron-level flex can make calibration incorrect and give poor or nonfunctional depth",
+   "type": "reason",
+   "got": "เพราะมันอาจทำให้การปรับเทียบความลึกไม่ถูกต้องและทำให้ประสิทธิภาพการวัดความลึกลดลง หรือไม่ทำงาน altogether ซึ่งเป็นสิ่งที่ต้องการให้ไม่เกิดขึ้นในระบบ RealSense D400-Series",
+   "pages": [
+    [
+     "Intel",
+     115
+    ],
+    [
+     "Intel",
+     119
+    ],
+    [
+     "Intel",
+     109
+    ],
+    [
+     "Intel",
+     115
+    ],
+    [
+     "Intel",
+     116
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.012,
+    "generate_s": 0.784
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "แล็ปท็อปของหุ่นยนต์ SKUBA ใช้การ์ดจออะไร",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 4,
+   "answer": "NVIDIA RTX 3060 6GB (Laptop)",
+   "type": "spec",
+   "got": "การ์ดจอของหุ่นยนต์ SKUBA ใช้ NVIDIA RTX 3060 6GB VRAM [SKUBA-Cheesecake-Documentation.pdf p.4]",
+   "pages": [
+    [
+     "Intel",
+     126
+    ],
+    [
+     "SKUBA",
+     4
+    ],
+    [
+     "SKUBA",
+     25
+    ],
+    [
+     "Intel",
+     5
+    ],
+    [
+     "SKUBA",
+     1
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.011,
+    "generate_s": 0.465
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 5
+  },
+  {
+   "q": "What drive type does the Kobuki base use?",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 4,
+   "answer": "2-wheel differential drive + caster",
+   "type": "spec",
+   "got": "Kobuki base uses a 2-wheel differential drive + caster drive type.",
+   "pages": [
+    [
+     "SKUBA",
+     4
+    ],
+    [
+     "SKUBA",
+     13
+    ],
+    [
+     "SKUBA",
+     4
+    ],
+    [
+     "SKUBA",
+     7
+    ],
+    [
+     "Intel",
+     126
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.012,
+    "generate_s": 0.295
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 5
+  },
+  {
+   "q": "LiDAR ของหุ่นยนต์วัดระยะไกลสุดกี่เมตร",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 5,
+   "answer": "25 m (indoor)",
+   "type": "spec",
+   "got": "ไม่พบข้อมูลในเอกสาร",
+   "pages": [
+    [
+     "SKUBA",
+     5
+    ],
+    [
+     "Intel",
+     16
+    ],
+    [
+     "Intel",
+     92
+    ],
+    [
+     "Intel",
+     16
+    ],
+    [
+     "Intel",
+     92
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.008,
+    "generate_s": 0.223
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": true,
+   "ground": 1
+  },
+  {
+   "q": "มอเตอร์ joint 2 ของแขนหุ่นยนต์เป็นรุ่นอะไร",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 5,
+   "answer": "MX106",
+   "type": "confusable",
+   "got": "MX106",
+   "pages": [
+    [
+     "SKUBA",
+     5
+    ],
+    [
+     "SKUBA",
+     5
+    ],
+    [
+     "SKUBA",
+     17
+    ],
+    [
+     "SKUBA",
+     9
+    ],
+    [
+     "SKUBA",
+     15
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.009,
+    "generate_s": 0.056
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 2
+  },
+  {
+   "q": "ตามเอกสาร SKUBA กล้องบนหุ่นยนต์มี depth range เท่าไร",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 6,
+   "answer": "~0.16 m – 10 m",
+   "type": "cross-doc",
+   "got": "ตามเอกสาร SKUBA กล้องบนหุ่นยนต์มีความถี่ความละเอียดของภาพ depth range ประมาณ 0.16 m – 10 m.",
+   "pages": [
+    [
+     "SKUBA",
+     19
+    ],
+    [
+     "SKUBA",
+     6
+    ],
+    [
+     "Intel",
+     102
+    ],
+    [
+     "Intel",
+     97
+    ],
+    [
+     "Intel",
+     87
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.011,
+    "generate_s": 0.617
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 3
+  },
+  {
+   "q": "What microphone does the robot use?",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 6,
+   "answer": "RODE VideoMic Rycote",
+   "type": "spec",
+   "got": "ไม่พบข้อมูลในเอกสาร",
+   "pages": [
+    [
+     "SKUBA",
+     25
+    ],
+    [
+     "SKUBA",
+     21
+    ],
+    [
+     "SKUBA",
+     21
+    ],
+    [
+     "SKUBA",
+     9
+    ],
+    [
+     "SKUBA",
+     10
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.008,
+    "generate_s": 0.225
+   },
+   "hit": false,
+   "hit_exact": false,
+   "false_refusal": true,
+   "ground": 1
+  },
+  {
+   "q": "ใช้คำสั่งอะไรเปิด driver ของ LiDAR",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 7,
+   "answer": "ros2 launch rplidar_ros rplidar_a3_launch.py",
+   "type": "command",
+   "got": "ros2 launch rplidar_ros rplidar_a3_launch.py",
+   "pages": [
+    [
+     "SKUBA",
+     7
+    ],
+    [
+     "SKUBA",
+     7
+    ],
+    [
+     "Intel",
+     36
+    ],
+    [
+     "SKUBA",
+     23
+    ],
+    [
+     "SKUBA",
+     5
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.009,
+    "generate_s": 0.327
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "ตอนทำ Smile Check ต้องเห็นไฟ LED กี่ดวง สีอะไร",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 8,
+   "answer": "2 red LEDs",
+   "type": "procedure",
+   "got": "ตอนทำ Smile Check ต้องเห็นไฟ LED 2 ดวง สีแดง [SKUBA-Cheesecake-Documentation.pdf p.8]",
+   "pages": [
+    [
+     "SKUBA",
+     8
+    ],
+    [
+     "Intel",
+     58
+    ],
+    [
+     "Intel",
+     101
+    ],
+    [
+     "Intel",
+     67
+    ],
+    [
+     "Intel",
+     58
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.011,
+    "generate_s": 0.49
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 5
+  },
+  {
+   "q": "Which ROS_DOMAIN_ID do the robot modules use?",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 9,
+   "answer": "67",
+   "type": "spec",
+   "got": "ROS_DOMAIN_ID=67",
+   "pages": [
+    [
+     "SKUBA",
+     9
+    ],
+    [
+     "SKUBA",
+     9
+    ],
+    [
+     "SKUBA",
+     15
+    ],
+    [
+     "SKUBA",
+     2
+    ],
+    [
+     "SKUBA",
+     25
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.014,
+    "generate_s": 0.212
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "ถ้า module เปิดไม่สำเร็จ ต้องใช้คำสั่งอะไรเปิดใหม่",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 11,
+   "answer": "./skuba restart <module>",
+   "type": "command",
+   "got": "ถ้า module เปิดไม่สำเร็จ ต้องใช้คำสั่ง ./skuba restart <module> เพื่อเปิดใหม่ [SKUBA-Cheesecake-Documentation.pdf p.21]",
+   "pages": [
+    [
+     "SKUBA",
+     11
+    ],
+    [
+     "SKUBA",
+     21
+    ],
+    [
+     "SKUBA",
+     19
+    ],
+    [
+     "SKUBA",
+     15
+    ],
+    [
+     "SKUBA",
+     10
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.009,
+    "generate_s": 0.623
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "How do I save the map after building it?",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 13,
+   "answer": "ros2 run skuba_navigation map_save_cli",
+   "type": "command",
+   "got": "คุณสามารถใช้คำสั่ง `ros2 run skuba_navigation map_save_cli` เพื่อเก็บแผนที่ที่สร้างขึ้นใหม่",
+   "pages": [
+    [
+     "SKUBA",
+     13
+    ],
+    [
+     "SKUBA",
+     13
+    ],
+    [
+     "SKUBA",
+     13
+    ],
+    [
+     "SKUBA",
+     25
+    ],
+    [
+     "SKUBA",
+     2
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.008,
+    "generate_s": 0.518
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 5
+  },
+  {
+   "q": "ถ้าหุ่นยนต์หนีบแล้วไม่มีของอยู่ในมือจับ จะเกิดอะไรขึ้น",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 15,
+   "answer": "It releases and backs off (GRASP_EMPTY)",
+   "type": "behavior",
+   "got": "ถ้าหุ่นยนต์ไม่มีของอยู่ในมือจับและ allow_drive เป็น true, มันจะขับรถใกล้ที่และวางแผนใหม่. หากมือจับว่าง, มันจะปล่อยและหลีกเลี่ยง (GRASP_EMPTY).",
+   "pages": [
+    [
+     "SKUBA",
+     15
+    ],
+    [
+     "SKUBA",
+     15
+    ],
+    [
+     "SKUBA",
+     15
+    ],
+    [
+     "SKUBA",
+     25
+    ],
+    [
+     "SKUBA",
+     15
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.016,
+    "generate_s": 0.822
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 5
+  },
+  {
+   "q": "What size are the ArUco markers used for joint calibration?",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 19,
+   "answer": "30 mm (DICT_5X5_1000)",
+   "type": "spec",
+   "got": "ไม่พบข้อมูลในเอกสาร",
+   "pages": [
+    [
+     "SKUBA",
+     5
+    ],
+    [
+     "Intel",
+     84
+    ],
+    [
+     "Intel",
+     131
+    ],
+    [
+     "SKUBA",
+     17
+    ],
+    [
+     "Intel",
+     48
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.014,
+    "generate_s": 0.21
+   },
+   "hit": false,
+   "hit_exact": false,
+   "false_refusal": true,
+   "ground": 1
+  },
+  {
+   "q": "ก่อนเรียก find_placement ควรให้หัวหุ่นยนต์อยู่ห่างจากพื้นผิวเท่าไร",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 21,
+   "answer": "about 0.8–1.2 m",
+   "type": "procedure",
+   "got": "0.03",
+   "pages": [
+    [
+     "SKUBA",
+     19
+    ],
+    [
+     "SKUBA",
+     19
+    ],
+    [
+     "SKUBA",
+     15
+    ],
+    [
+     "SKUBA",
+     14
+    ],
+    [
+     "SKUBA",
+     23
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.011,
+    "generate_s": 0.185
+   },
+   "hit": false,
+   "hit_exact": false,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "Which speech-to-text model does the robot use, and what is the backup?",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 21,
+   "answer": "Nemotron 3.5, Whisper as backup",
+   "type": "spec",
+   "got": "The robot uses Kokoro for text-to-speech and uses Whisper as backup for speech-to-text model.",
+   "pages": [
+    [
+     "SKUBA",
+     21
+    ],
+    [
+     "SKUBA",
+     21
+    ],
+    [
+     "SKUBA",
+     25
+    ],
+    [
+     "SKUBA",
+     23
+    ],
+    [
+     "SKUBA",
+     9
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.012,
+    "generate_s": 0.372
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 5
+  },
+  {
+   "q": "task Pick and Place มีกี่ส่วน เรียงลำดับอย่างไร",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 23,
+   "answer": "dining_table_clean_up, serve_breakfast, extra_surface_clean_up",
+   "type": "procedure",
+   "got": "task Pick and Place มี 2 ส่วน คือ:\n\n1. ros2 launch skuba_state pick_and_place.launch.py\n2. ros2 launch skuba_state pick_and_place.launch.py part:=serve_breakfast",
+   "pages": [
+    [
+     "SKUBA",
+     23
+    ],
+    [
+     "SKUBA",
+     15
+    ],
+    [
+     "SKUBA",
+     15
+    ],
+    [
+     "SKUBA",
+     23
+    ],
+    [
+     "SKUBA",
+     25
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.011,
+    "generate_s": 0.596
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "ไฟล์ blackbox ถูกบันทึกไว้ที่ไหน",
+   "source": "SKUBA-Cheesecake-Documentation.pdf",
+   "page": 25,
+   "answer": "~/skuba_ws/src/blackbox/",
+   "type": "spec",
+   "got": "ไฟล์ blackbox ถูกบันทึกไว้ที่ ~/skuba_ws/src/blackbox/ [SKUBA-Cheesecake-Documentation.pdf p.25]",
+   "pages": [
+    [
+     "SKUBA",
+     25
+    ],
+    [
+     "SKUBA",
+     2
+    ],
+    [
+     "SKUBA",
+     2
+    ],
+    [
+     "SKUBA",
+     3
+    ],
+    [
+     "SKUBA",
+     25
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.012,
+    "generate_s": 0.501
+   },
+   "hit": true,
+   "hit_exact": true,
+   "false_refusal": false,
+   "ground": 1
+  },
+  {
+   "q": "ราคาหุ้นวันนี้เท่าไหร่",
+   "source": null,
+   "page": null,
+   "answer": null,
+   "type": "off-topic",
+   "got": "ไม่พบข้อมูลในเอกสาร",
+   "pages": [
+    [
+     "Intel",
+     36
+    ],
+    [
+     "Intel",
+     92
+    ],
+    [
+     "Intel",
+     34
+    ],
+    [
+     "Intel",
+     3
+    ],
+    [
+     "Intel",
+     60
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.015,
+    "generate_s": 0.315
+   },
+   "refused": true
+  },
+  {
+   "q": "วิธีทำต้มยำกุ้งให้อร่อย",
+   "source": null,
+   "page": null,
+   "answer": null,
+   "type": "off-topic",
+   "got": "ไม่พบข้อมูลในเอกสาร",
+   "pages": [
+    [
+     "Intel",
+     118
+    ],
+    [
+     "SKUBA",
+     13
+    ],
+    [
+     "Intel",
+     119
+    ],
+    [
+     "SKUBA",
+     13
+    ],
+    [
+     "Intel",
+     119
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.01,
+    "generate_s": 0.198
+   },
+   "refused": true
+  },
+  {
+   "q": "Who won the 2022 World Cup?",
+   "source": null,
+   "page": null,
+   "answer": null,
+   "type": "off-topic",
+   "got": "ไม่พบข้อมูลในเอกสาร",
+   "pages": [
+    [
+     "Intel",
+     5
+    ],
+    [
+     "Intel",
+     138
+    ],
+    [
+     "Intel",
+     13
+    ],
+    [
+     "SKUBA",
+     15
+    ],
+    [
+     "Intel",
+     36
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.011,
+    "generate_s": 0.257
+   },
+   "refused": true
+  },
+  {
+   "q": "กล้อง D435 ราคากี่บาท",
+   "source": null,
+   "page": null,
+   "answer": null,
+   "type": "near-miss",
+   "got": "ไม่พบข้อมูลในเอกสาร",
+   "pages": [
+    [
+     "Intel",
+     76
+    ],
+    [
+     "Intel",
+     113
+    ],
+    [
+     "Intel",
+     76
+    ],
+    [
+     "Intel",
+     13
+    ],
+    [
+     "Intel",
+     113
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.01,
+    "generate_s": 0.324
+   },
+   "refused": true
+  },
+  {
+   "q": "แบตเตอรี่ของหุ่นยนต์ SKUBA มีความจุกี่ mAh",
+   "source": null,
+   "page": null,
+   "answer": null,
+   "type": "near-miss",
+   "got": "ไม่พบข้อมูลในเอกสาร",
+   "pages": [
+    [
+     "SKUBA",
+     1
+    ],
+    [
+     "SKUBA",
+     25
+    ],
+    [
+     "SKUBA",
+     9
+    ],
+    [
+     "SKUBA",
+     9
+    ],
+    [
+     "SKUBA",
+     11
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.011,
+    "generate_s": 0.209
+   },
+   "refused": true
+  },
+  {
+   "q": "How do I flash JetPack on the robot's Jetson?",
+   "source": null,
+   "page": null,
+   "answer": null,
+   "type": "near-miss",
+   "got": "ไม่พบข้อมูลในเอกสาร",
+   "pages": [
+    [
+     "SKUBA",
+     15
+    ],
+    [
+     "SKUBA",
+     25
+    ],
+    [
+     "SKUBA",
+     7
+    ],
+    [
+     "SKUBA",
+     13
+    ],
+    [
+     "SKUBA",
+     23
+    ]
+   ],
+   "latency": {
+    "retrieve_s": 0.01,
+    "generate_s": 0.206
+   },
+   "refused": true
+  }
+ ]
+}

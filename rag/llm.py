@@ -5,7 +5,7 @@ def generate(system: str, user: str) -> str:
         from google import genai
         client = genai.Client(api_key=GEMINI_API_KEY)
         r = client.models.generate_content(
-            model="gemini-2.5-flash",   # เช็กชื่อรุ่นล่าสุดใน AI Studio
+            model="gemini-2.5-flash",   # check Google AI Studio for current model names
             contents=user,
             config={"system_instruction": system, "temperature": 0})
         return r.text

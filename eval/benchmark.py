@@ -1,18 +1,19 @@
-"""วัด config บนเครื่อง local ทีละแบบ (เกณฑ์เดียวกับ run_eval.py) รันจาก root ของโปรเจกต์:
+"""Benchmark one RAG configuration on eval/testset.jsonl. Run from the repository root:
     python -m eval.benchmark --name chroma800 --size 800 --out ~/rag_bench
     python -m eval.benchmark --name chroma400 --size 400 --out ~/rag_bench
     python -m eval.benchmark --name rerank800 --size 800 --rerank --out ~/rag_bench
     python -m eval.benchmark --name mongo800 --backend mongo --out ~/rag_bench
-Chroma: index แยกไว้ใน --out ไม่แตะ ./chroma_db
-MongoDB: ใช้ collection rag.chunks ที่ ingest + create_index() ไว้แล้ว (ไม่เขียนข้อมูล)
-  chunk ใน MongoDB ต้องตรงกับ --size/--overlap ไม่งั้นสคริปต์จะหยุด"""
+Chroma: builds a separate index under --out and does not touch ./chroma_db.
+MongoDB: reads the rag.chunks collection built by `python -m rag.pipeline` + create_index() and writes nothing.
+  Its chunks must match --size/--overlap, otherwise the script stops.
+Writes <out>/<name>.json with a summary and every answer, for checking answers by hand."""
 import argparse, json, os, statistics, time
 from pathlib import Path
 
 p = argparse.ArgumentParser()
 p.add_argument("--name", required=True)
 p.add_argument("--size", type=int, default=800)
-p.add_argument("--overlap", type=int, default=150)   # คงที่ เพื่อเปลี่ยนทีละตัวแปร
+p.add_argument("--overlap", type=int, default=150)   # kept fixed so only one variable changes per run
 p.add_argument("--rerank", action="store_true")
 p.add_argument("--backend", choices=["chroma", "mongo"], default="chroma")
 p.add_argument("--out", required=True)
@@ -31,7 +32,7 @@ JUDGE = """ให้คะแนน 1-5 ว่า ANSWER อิงจาก CONT
 5 = ทุกข้อความมีใน CONTEXT, 1 = แต่งขึ้นเองเกือบทั้งหมด
 ตอบเป็นตัวเลขตัวเดียว"""
 
-# fp16 ทุก config: fp32 ทำให้ bge-m3 + reranker + qwen เกิน VRAM 8 GB
+# fp16 for every config: in fp32, bge-m3 + reranker + qwen2.5:3b do not fit in 8 GB of VRAM
 embed_model().half()
 if a.rerank:
     rerank_model().half()
@@ -48,10 +49,10 @@ if a.backend == "mongo":
 else:
     store = ChromaStore(path=str(out / f"db_{a.name}"))
     store.add(chunks, embed([c["text"] for c in chunks]))
-pipeline.get_store = lambda: store          # ให้ ask() ใช้ index ของการทดลองนี้
+pipeline.get_store = lambda: store          # make ask() use this run's index
 print(a.name, "chunks", len(chunks), "cuda", torch.cuda.is_available(), flush=True)
 
-# warm-up ไม่นับเวลาโหลดโมเดล
+# warm-up, so model loading is not counted as latency
 pipeline.ask("warm up", use_rerank=a.rerank)
 
 rows = [json.loads(l) for l in open("eval/testset.jsonl", encoding="utf-8")]

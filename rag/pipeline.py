@@ -1,11 +1,15 @@
 import time
 
-from .config import USE_RERANK, RERANK_CANDIDATES
+from .config import TOP_K, USE_RERANK, RERANK_CANDIDATES
 from .loader import load_pdfs
 from .embedder import embed
 from .stores import get_store
 from .llm import generate
 
+# The prompt is in Thai because most users ask in Thai. It tells the model to:
+# 1. answer only from CONTEXT, 2. cite every fact as [file p.page],
+# 3. reply "ไม่พบข้อมูลในเอกสาร" ("not found in the documents") when CONTEXT has no answer,
+# 4. answer in the language of the question.
 SYSTEM = """คุณคือผู้ช่วยตอบคำถามจากคู่มือเทคนิค
 กฎ:
 1. ตอบจาก CONTEXT เท่านั้น ห้ามใช้ความรู้อื่น
@@ -13,22 +17,24 @@ SYSTEM = """คุณคือผู้ช่วยตอบคำถามจ�
 3. ถ้า CONTEXT ไม่มีคำตอบ ให้ตอบว่า "ไม่พบข้อมูลในเอกสาร"
 4. ตอบภาษาเดียวกับคำถาม"""
 
-def ingest(folder: str = "data"):
+def ingest(folder: str = "data") -> int:
+    """Chunk and embed every PDF in `folder` and store the vectors. Returns the number of chunks."""
     chunks = load_pdfs(folder)
     vectors = embed([c["text"] for c in chunks])
     get_store().add(chunks, vectors)
     print(f"indexed {len(chunks)} chunks")
+    return len(chunks)
 
-def retrieve(question: str, k: int = 5, use_rerank: bool = USE_RERANK) -> list[dict]:
+def retrieve(question: str, k: int = TOP_K, use_rerank: bool = USE_RERANK) -> list[dict]:
     qvec = embed([question])[0]
     if not use_rerank:
         return get_store().search(qvec, k)
     from .reranker import rerank
-    # ขั้นที่ 1: embedding ดึงมาเผื่อไว้เยอะๆ  ขั้นที่ 2: reranker คัดให้เหลือ k
+    # Stage 1: fast embedding search for a wide candidate set. Stage 2: the reranker keeps the best k.
     candidates = get_store().search(qvec, max(k, RERANK_CANDIDATES))
     return rerank(question, candidates, k)
 
-def ask(question: str, k: int = 5, use_rerank: bool = USE_RERANK) -> dict:
+def ask(question: str, k: int = TOP_K, use_rerank: bool = USE_RERANK) -> dict:
     t0 = time.perf_counter()
     hits = retrieve(question, k, use_rerank)
     t1 = time.perf_counter()
@@ -45,5 +51,5 @@ def ask(question: str, k: int = 5, use_rerank: bool = USE_RERANK) -> dict:
 
 if __name__ == "__main__":
     ingest()
-    for hit in retrieve("วิธีแก้เมื่ออุปกรณ์ร้อนเกิน"):
+    for hit in retrieve("วิธีแก้เมื่ออุปกรณ์ร้อนเกิน"):   # "how to fix a device that overheats"
         print(round(hit["score"], 3), hit.get("rerank_score"), hit["source"], hit["page"], hit["text"][:80])
