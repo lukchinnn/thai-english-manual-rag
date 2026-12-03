@@ -129,15 +129,17 @@ On p.16, "0.3 m to over 4 m" belongs to the D415 entry just before the D435 head
 
 ### Benchmark
 
-`eval/testset.jsonl`: 31 answerable questions and 6 that should be refused. All measured rows come from one session on an RTX 5070 Laptop GPU (8 GB): top-5, overlap 150, one run per config.
+`eval/testset.jsonl`: 31 answerable questions and 6 that should be refused. Measured on an RTX 5070 Laptop GPU (8 GB): top-5, overlap 150, one run per config. The Chroma rows come from one session; the MongoDB row was measured on another day (see the note below the table).
 
 | Config | Hit@5 | Groundedness (1–5) | Refusal | Latency (s) |
 |---|---|---|---|---|
 | Chroma, chunk 800, qwen2.5:3b | 81% (25/31) | 1.87 | 6/6 | 0.54 |
-| MongoDB, chunk 800, qwen2.5:3b | | | | |
+| MongoDB Atlas, chunk 800, qwen2.5:3b | 81% (25/31) | 1.87 | 6/6 | 0.71 |
 | Chroma, chunk 400, qwen2.5:3b | 84% (26/31) | 2.07 | 6/6 | 0.43 |
 | Chroma + reranker, chunk 800, qwen2.5:3b | 90% (28/31) | 1.74 | 6/6 | 0.76 |
 | Chroma, chunk 800, Gemini | | | | |
+
+**MongoDB vs Chroma:** in the same session, both returned the same top-5 pages for 36 of 37 questions; the remaining one had the same pages in a different order. Retrieval took 0.15 s on MongoDB Atlas (a network round trip) and 0.01 s on Chroma. Chroma's total latency in that session was 0.37 s rather than 0.54 s, because generation time varies between runs; compare the retrieval times, not the totals.
 
 Blank rows have not been measured. Reproduce a row with `python -m eval.benchmark`. Latency is the median retrieval + generation time on answerable questions. Do not compare configs by groundedness: `qwen2.5:3b` judges its own answers, gives 1 to many correct ones, and scored chunk 400 1.58 in one run and 2.07 in the next.
 
@@ -146,10 +148,11 @@ Answers checked by hand against the reference (value correct; citations not grad
 | Config | Correct | Wrongly refused | Wrong answer |
 |---|---|---|---|
 | Chroma, chunk 800 | 20/31 | 5 | 6 |
+| MongoDB Atlas, chunk 800 | 20/31 | 5 | 6 |
 | Chroma, chunk 400 | 18/31 | 3 | 10 |
 | Chroma + reranker, chunk 800 | 20/31 | 1 | 10 |
 
-**Choice:** Chroma with chunk 800 and no reranker is the safest of the three with `qwen2.5:3b`. The reranker finds the most answer pages (28/31), but correct answers stay at 20/31: refusals turn into wrong answers as often as right ones, which is worse for technical manuals. The reranker becomes worth re-testing with a stronger LLM; with 31 questions, small differences here are not conclusive.
+**Choice:** Chroma with chunk 800 and no reranker is the safest choice with `qwen2.5:3b`. MongoDB Atlas gives the same answers but adds about 0.14 s per question and needs a network connection; use it when the index has to be shared or hosted, not for answer quality. The reranker finds the most answer pages (28/31), but correct answers stay at 20/31: refusals turn into wrong answers as often as right ones, which is worse for technical manuals. The reranker becomes worth re-testing with a stronger LLM; with 31 questions, small differences here are not conclusive.
 
 ### Tuning the reranker
 

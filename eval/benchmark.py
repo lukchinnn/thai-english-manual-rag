@@ -2,7 +2,10 @@
     python -m eval.benchmark --name chroma800 --size 800 --out ~/rag_bench
     python -m eval.benchmark --name chroma400 --size 400 --out ~/rag_bench
     python -m eval.benchmark --name rerank800 --size 800 --rerank --out ~/rag_bench
-index แยกไว้ใน --out ไม่แตะ ./chroma_db และไม่ต่อ MongoDB/Gemini"""
+    python -m eval.benchmark --name mongo800 --backend mongo --out ~/rag_bench
+Chroma: index แยกไว้ใน --out ไม่แตะ ./chroma_db
+MongoDB: ใช้ collection rag.chunks ที่ ingest + create_index() ไว้แล้ว (ไม่เขียนข้อมูล)
+  chunk ใน MongoDB ต้องตรงกับ --size/--overlap ไม่งั้นสคริปต์จะหยุด"""
 import argparse, json, os, statistics, time
 from pathlib import Path
 
@@ -11,9 +14,10 @@ p.add_argument("--name", required=True)
 p.add_argument("--size", type=int, default=800)
 p.add_argument("--overlap", type=int, default=150)   # คงที่ เพื่อเปลี่ยนทีละตัวแปร
 p.add_argument("--rerank", action="store_true")
+p.add_argument("--backend", choices=["chroma", "mongo"], default="chroma")
 p.add_argument("--out", required=True)
 a = p.parse_args()
-os.environ.update(VECTOR_BACKEND="chroma", LLM_BACKEND="ollama", OLLAMA_MODEL="qwen2.5:3b")
+os.environ.update(VECTOR_BACKEND=a.backend, LLM_BACKEND="ollama", OLLAMA_MODEL="qwen2.5:3b")
 
 import torch
 from rag import pipeline
@@ -33,9 +37,17 @@ if a.rerank:
     rerank_model().half()
 
 out = Path(a.out).expanduser(); out.mkdir(parents=True, exist_ok=True)
-store = ChromaStore(path=str(out / f"db_{a.name}"))
 chunks = load_pdfs("data", a.size, a.overlap)
-store.add(chunks, embed([c["text"] for c in chunks]))
+if a.backend == "mongo":
+    from rag.mongo_store import MongoStore
+    store = MongoStore()
+    stored = set(store.col.distinct("_id"))
+    if stored != {c["id"] for c in chunks}:
+        raise SystemExit(f"MongoDB มี {len(stored)} chunks ไม่ตรงกับ {len(chunks)} chunks ของ --size {a.size}: "
+                         "รัน python -m rag.pipeline ด้วย VECTOR_BACKEND=mongo ก่อน")
+else:
+    store = ChromaStore(path=str(out / f"db_{a.name}"))
+    store.add(chunks, embed([c["text"] for c in chunks]))
 pipeline.get_store = lambda: store          # ให้ ask() ใช้ index ของการทดลองนี้
 print(a.name, "chunks", len(chunks), "cuda", torch.cuda.is_available(), flush=True)
 
